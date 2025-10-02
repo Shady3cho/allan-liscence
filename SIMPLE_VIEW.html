@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>License Management System - Simplified Diagrams</title>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            color: white;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            opacity: 0.95;
+        }
+
+        .diagram-section {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .diagram-title {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            color: #667eea;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+
+        .diagram-description {
+            margin-bottom: 25px;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .mermaid {
+            display: flex;
+            justify-content: center;
+            margin: 20px 0;
+            background: #f9fafb;
+            padding: 20px;
+            border-radius: 8px;
+        }
+
+        .key-points {
+            background: #f0f4ff;
+            border-left: 4px solid #667eea;
+            padding: 20px;
+            margin-top: 25px;
+            border-radius: 4px;
+        }
+
+        .key-points h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+
+        .key-points ul {
+            margin-left: 20px;
+        }
+
+        .key-points li {
+            margin-bottom: 8px;
+            line-height: 1.6;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            color: white;
+            opacity: 0.9;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+
+            .diagram-section {
+                padding: 20px;
+            }
+
+            .diagram-title {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>License Management System</h1>
+            <p class="subtitle">Simplified Class Relationships & Database Schema</p>
+        </header>
+
+        <!-- Class Relationships -->
+        <div class="diagram-section">
+            <h2 class="diagram-title">📦 Class Relationships</h2>
+            <p class="diagram-description">
+                This diagram shows the core domain model with the Single Table Inheritance pattern.
+                The abstract <strong>License</strong> class is extended by <strong>CTL</strong> and <strong>PRSL</strong> entities.
+                Services interact with repositories to manage these entities.
+            </p>
+            <div class="mermaid">
+classDiagram
+    %% Core Domain Model
+    class License {
+        &lt;&lt;abstract&gt;&gt;
+        -Long id
+        -String companyName
+        -LocalDate issueDate
+        -String gpsCoordinates
+        -String email
+        -BigDecimal applicationFee
+        -BigDecimal licenseFee
+        -Integer validityPeriodYears
+        -BigDecimal annualFrequencyFee
+        -BigDecimal annualContribution
+        +yearsBeforeExpiry() int
+        +adjustApplicationFee(percentage) void
+    }
+
+    class CTL {
+        &lt;&lt;entity&gt;&gt;
+        +CTL()
+    }
+
+    class PRSL {
+        &lt;&lt;entity&gt;&gt;
+        +PRSL()
+    }
+
+    class User {
+        &lt;&lt;entity&gt;&gt;
+        -Long id
+        -String username
+        -String password
+        -Boolean enabled
+        -Set~String~ roles
+    }
+
+    %% Services
+    class LicenseService {
+        +createLicense(dto) LicenseDTO
+        +updateLicense(id, dto) LicenseDTO
+        +deleteLicense(id) void
+        +getLicense(id) LicenseDTO
+        +getAllLicenses() List~LicenseDTO~
+        +adjustApplicationFee(id, percentage) LicenseDTO
+        +compareLicenses(idA, idB) ComparisonResponse
+        +getCompanyLocations() List~CompanyLocationDTO~
+    }
+
+    class ReportingService {
+        +generatePdfReport(licenses) byte[]
+        +generateDocxReport(licenses) byte[]
+        +generateCsvReport(licenses) byte[]
+        +generateXlsxReport(licenses) byte[]
+    }
+
+    class EmailNotificationService {
+        +sendExpiryNotifications() void
+        +sendExpiryEmail(license, expiryDate) void
+    }
+
+    %% Repositories
+    class LicenseRepository {
+        &lt;&lt;interface&gt;&gt;
+        +findAll() List~License~
+        +findById(id) Optional~License~
+        +save(license) License
+        +deleteById(id) void
+    }
+
+    class UserRepository {
+        &lt;&lt;interface&gt;&gt;
+        +findByUsername(username) Optional~User~
+    }
+
+    %% Inheritance
+    License &lt;|-- CTL
+    License &lt;|-- PRSL
+
+    %% Service Dependencies
+    LicenseService --&gt; LicenseRepository
+    ReportingService --&gt; LicenseRepository
+    EmailNotificationService --&gt; LicenseRepository
+
+    %% Repository Dependencies
+    LicenseRepository --&gt; License
+    UserRepository --&gt; User
+            </div>
+            <div class="key-points">
+                <h3>Key Points</h3>
+                <ul>
+                    <li><strong>Single Table Inheritance:</strong> CTL and PRSL both extend the abstract License class</li>
+                    <li><strong>Service Layer:</strong> Three main services handle business logic (License, Reporting, Email)</li>
+                    <li><strong>Repository Pattern:</strong> Data access abstracted through JPA repositories</li>
+                    <li><strong>Polymorphism:</strong> Services work with License base class for common operations</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Database Schema -->
+        <div class="diagram-section">
+            <h2 class="diagram-title">🗄️ Database Schema</h2>
+            <p class="diagram-description">
+                The database uses three main tables. The <strong>licenses</strong> table stores both CTL and PRSL types using
+                a discriminator column. The <strong>users</strong> and <strong>user_roles</strong> tables handle authentication
+                and authorization.
+            </p>
+            <div class="mermaid">
+erDiagram
+    LICENSES {
+        bigint id PK "Primary Key"
+        varchar license_type "CTL or PRSL"
+        varchar company_name
+        date issue_date
+        varchar gps_coordinates "Latitude,Longitude"
+        varchar email
+        decimal application_fee
+        decimal license_fee
+        int validity_period_years
+        decimal annual_frequency_fee
+        decimal annual_contribution
+    }
+
+    USERS {
+        bigint id PK "Primary Key"
+        varchar username UK "Unique"
+        varchar password "BCrypt hash"
+        boolean enabled
+    }
+
+    USER_ROLES {
+        bigint user_id FK "Foreign Key to users.id"
+        varchar role "ADMIN, ANALYST, or VIEWER"
+    }
+
+    USERS ||--o{ USER_ROLES : "has roles"
+            </div>
+            <div class="key-points">
+                <h3>Key Points</h3>
+                <ul>
+                    <li><strong>Single Table for Licenses:</strong> Both CTL and PRSL stored in one table with license_type discriminator</li>
+                    <li><strong>User Authentication:</strong> Passwords stored as BCrypt hashes for security</li>
+                    <li><strong>Role-Based Access:</strong> Users can have multiple roles (ADMIN, ANALYST, VIEWER)</li>
+                    <li><strong>GPS Coordinates:</strong> Stored as comma-separated latitude,longitude strings</li>
+                    <li><strong>No Foreign Keys:</strong> Licenses are independent entities with no direct user relationship</li>
+                </ul>
+            </div>
+        </div>
+
+        <footer>
+            <p>License Management System &copy; 2025 | View source: SIMPLE_DIAGRAMS.md</p>
+        </footer>
+    </div>
+
+    <script>
+        mermaid.initialize({
+            startOnLoad: true,
+            theme: 'default',
+            themeVariables: {
+                primaryColor: '#667eea',
+                primaryTextColor: '#333',
+                primaryBorderColor: '#667eea',
+                lineColor: '#667eea',
+                secondaryColor: '#764ba2',
+                tertiaryColor: '#f0f4ff'
+            }
+        });
+    </script>
+</body>
+</html>

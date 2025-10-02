@@ -1,0 +1,61 @@
+spring:
+  application:
+    name: license-management
+
+  profiles:
+    active: postgres
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+
+  flyway:
+    enabled: true
+    baseline-on-migrate: true
+
+  mail:
+    host: ${MAIL_HOST:smtp.gmail.com}
+    port: ${MAIL_PORT:587}
+    username: ${MAIL_USERNAME:}
+    password: ${MAIL_PASSWORD:}
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+
+server:
+  port: 8080
+  error:
+    include-message: always
+    include-stacktrace: on_param
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:MySecretKeyForJWTTokenGenerationShouldBeAtLeast256BitsLongForHS256Algorithm}
+    expiration: ${JWT_EXPIRATION:86400000}  # 24 hours
+
+  email:
+    enabled: ${EMAIL_ENABLED:false}
+    from: ${EMAIL_FROM:noreply@regulator.com}
+    schedule: ${EMAIL_SCHEDULE:0 0 9 * * *}  # Daily at 9 AM
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    enabled: true
+
+logging:
+  level:
+    com.regulator.license: DEBUG
+    org.springframework.security: DEBUG
+    org.springframework.web: DEBUG
+    org.hibernate.SQL: DEBUG

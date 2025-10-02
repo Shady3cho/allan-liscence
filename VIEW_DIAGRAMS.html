@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>License Management System - Class Diagrams</title>
+    <script type="module">
+        import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+        mermaid.initialize({
+            startOnLoad: true,
+            theme: 'dark',
+            themeVariables: {
+                primaryColor: '#4F46E5',
+                primaryTextColor: '#fff',
+                primaryBorderColor: '#6366F1',
+                lineColor: '#818CF8',
+                secondaryColor: '#818CF8',
+                tertiaryColor: '#C7D2FE'
+            }
+        });
+    </script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            color: #e2e8f0;
+            padding: 2rem;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            color: #fff;
+            margin-bottom: 1rem;
+            font-size: 2.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #94a3b8;
+            margin-bottom: 3rem;
+            font-size: 1.2rem;
+        }
+
+        .nav {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .nav h3 {
+            color: #a5b4fc;
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .nav-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .nav-link {
+            background: linear-gradient(135deg, #4F46E5 0%, #6366F1 100%);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .nav-link:hover {
+            background: linear-gradient(135deg, #6366F1 0%, #818CF8 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(99, 102, 241, 0.4);
+        }
+
+        .diagram-section {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 3rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+
+        .diagram-section h2 {
+            color: #a5b4fc;
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid rgba(165, 180, 252, 0.3);
+        }
+
+        .diagram-description {
+            color: #cbd5e1;
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+            padding: 1rem;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 8px;
+            border-left: 4px solid #6366F1;
+        }
+
+        .mermaid {
+            background: white;
+            border-radius: 8px;
+            padding: 2rem;
+            margin-top: 1rem;
+            overflow-x: auto;
+        }
+
+        .info-box {
+            background: rgba(79, 70, 229, 0.1);
+            border: 1px solid rgba(99, 102, 241, 0.3);
+            border-radius: 8px;
+            padding: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .info-box h3 {
+            color: #a5b4fc;
+            margin-bottom: 0.5rem;
+        }
+
+        .info-box p {
+            color: #cbd5e1;
+            line-height: 1.6;
+        }
+
+        .info-box ul {
+            color: #cbd5e1;
+            margin-left: 1.5rem;
+            margin-top: 0.5rem;
+        }
+
+        .info-box li {
+            margin-bottom: 0.3rem;
+        }
+
+        .info-box a {
+            color: #818CF8;
+            text-decoration: none;
+        }
+
+        .info-box a:hover {
+            color: #A5B4FC;
+            text-decoration: underline;
+        }
+
+        footer {
+            text-align: center;
+            color: #64748b;
+            margin-top: 4rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 1rem;
+            }
+
+            h1 {
+                font-size: 1.8rem;
+            }
+
+            .nav-links {
+                flex-direction: column;
+            }
+
+            .mermaid {
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🏗️ License Management System</h1>
+        <p class="subtitle">Technical Architecture & Class Diagrams</p>
+
+        <div class="info-box">
+            <h3>📖 How to Use This Page</h3>
+            <p>This page renders all system diagrams using Mermaid.js. You can:</p>
+            <ul>
+                <li>Scroll down to view all diagrams</li>
+                <li>Use the navigation menu to jump to specific diagrams</li>
+                <li>Right-click on any diagram to save as image</li>
+                <li>View the source code in <code>CLASS_DIAGRAM.md</code></li>
+            </ul>
+            <p style="margin-top: 1rem;"><strong>Alternative viewing options:</strong></p>
+            <ul>
+                <li>Upload CLASS_DIAGRAM.md to GitHub (automatic rendering)</li>
+                <li>Use <a href="https://mermaid.live" target="_blank">Mermaid Live Editor</a></li>
+                <li>Install VS Code extension: "Markdown Preview Mermaid Support"</li>
+            </ul>
+        </div>
+
+        <nav class="nav">
+            <h3>📑 Quick Navigation</h3>
+            <div class="nav-links">
+                <a href="#domain-model" class="nav-link">Domain Model</a>
+                <a href="#component" class="nav-link">Component Diagram</a>
+                <a href="#sequence-create" class="nav-link">Create License Flow</a>
+                <a href="#sequence-auth" class="nav-link">Authentication Flow</a>
+                <a href="#database" class="nav-link">Database Schema</a>
+                <a href="#architecture" class="nav-link">Architecture Layers</a>
+                <a href="#deployment" class="nav-link">Deployment</a>
+            </div>
+        </nav>
+
+        <section id="domain-model" class="diagram-section">
+            <h2>📊 Domain Model Class Diagram</h2>
+            <div class="diagram-description">
+                <p><strong>Overview:</strong> Complete class diagram showing all entities, DTOs, services, controllers, and their relationships. This diagram illustrates the Single Table Inheritance pattern used for License types (CTL and PRSL).</p>
+            </div>
+            <div class="mermaid">
+classDiagram
+    %% Domain Entities
+    class License {
+        <<abstract>>
+        -Long id
+        -String companyName
+        -LocalDate issueDate
+        -String gpsCoordinates
+        -String email
+        -BigDecimal applicationFee
+        -BigDecimal licenseFee
+        -Integer validityPeriodYears
+        -BigDecimal annualFrequencyFee
+        -BigDecimal annualContribution
+        +yearsBeforeExpiry() int
+        +adjustApplicationFee(double percentage) void
+        +equals(Object o) boolean
+        +hashCode() int
+    }
+
+    class CTL {
+        <<entity>>
+        +CTL()
+    }
+
+    class PRSL {
+        <<entity>>
+        +PRSL()
+    }
+
+    class User {
+        <<entity>>
+        -Long id
+        -String username
+        -String password
+        -Boolean enabled
+        -Set~String~ roles
+        +getAuthorities() Collection~GrantedAuthority~
+    }
+
+    %% DTOs
+    class LicenseDTO {
+        <<interface>>
+        +Long getId()
+        +String getType()
+        +String getCompanyName()
+        +LocalDate getIssueDate()
+        +String getGpsCoordinates()
+        +String getEmail()
+        +BigDecimal getApplicationFee()
+        +BigDecimal getLicenseFee()
+        +Integer getValidityPeriodYears()
+        +BigDecimal getAnnualFrequencyFee()
+        +BigDecimal getAnnualContribution()
+        +Integer getYearsBeforeExpiry()
+    }
+
+    class CTLDTO {
+        -Long id
+        -String type
+        -String companyName
+        -LocalDate issueDate
+        -String gpsCoordinates
+        -String email
+        -BigDecimal applicationFee
+        -BigDecimal licenseFee
+        -Integer validityPeriodYears
+        -BigDecimal annualFrequencyFee
+        -BigDecimal annualContribution
+        -Integer yearsBeforeExpiry
+    }
+
+    class PRSLDTO {
+        -Long id
+        -String type
+        -String companyName
+        -LocalDate issueDate
+        -String gpsCoordinates
+        -String email
+        -BigDecimal applicationFee
+        -BigDecimal licenseFee
+        -Integer validityPeriodYears
+        -BigDecimal annualFrequencyFee
+        -BigDecimal annualContribution
+        -Integer yearsBeforeExpiry
+    }
+
+    %% Services
+    class LicenseService {
+        -LicenseRepository licenseRepository
+        -LicenseMapper licenseMapper
+        +createLicense(LicenseDTO dto) LicenseDTO
+        +updateLicense(Long id, LicenseDTO dto) LicenseDTO
+        +deleteLicense(Long id) void
+        +getLicense(Long id) LicenseDTO
+        +getAllLicenses(filters) List~LicenseDTO~
+        +adjustApplicationFee(Long id, double pct) LicenseDTO
+        +getYearsBeforeExpiry(Long id) int
+        +compareLicenses(Long idA, Long idB) ComparisonResponse
+    }
+
+    class ReportingService {
+        -LicenseRepository licenseRepository
+        +generatePdfReport(List~License~ licenses) byte[]
+        +generateDocxReport(List~License~ licenses) byte[]
+        +generateCsvReport(List~License~ licenses) byte[]
+        +generateXlsxReport(List~License~ licenses) byte[]
+    }
+
+    %% Controllers
+    class LicenseController {
+        -LicenseService licenseService
+        +getAllLicenses(filters) ResponseEntity~List~LicenseDTO~~
+        +getLicenseById(Long id) ResponseEntity~LicenseDTO~
+        +createLicense(LicenseDTO dto) ResponseEntity~LicenseDTO~
+        +updateLicense(Long id, LicenseDTO dto) ResponseEntity~LicenseDTO~
+        +deleteLicense(Long id) ResponseEntity~Void~
+    }
+
+    %% Repositories
+    class LicenseRepository {
+        <<interface>>
+        +findAll() List~License~
+        +findById(Long id) Optional~License~
+        +save(License license) License
+        +deleteById(Long id) void
+    }
+
+    class UserRepository {
+        <<interface>>
+        +findByUsername(String username) Optional~User~
+    }
+
+    %% Relationships
+    License <|-- CTL : extends
+    License <|-- PRSL : extends
+    LicenseDTO <|.. CTLDTO : implements
+    LicenseDTO <|.. PRSLDTO : implements
+
+    LicenseController ..> LicenseService : uses
+    LicenseService ..> LicenseRepository : uses
+    LicenseService ..> License : manages
+    ReportingService ..> LicenseRepository : uses
+    LicenseRepository ..> License : manages
+    UserRepository ..> User : manages
+            </div>
+        </section>
+
+        <section id="component" class="diagram-section">
+            <h2>🔧 Component Diagram</h2>
+            <div class="diagram-description">
+                <p><strong>Overview:</strong> High-level view of system components and their interactions. Shows the layered architecture from frontend to database.</p>
+            </div>
+            <div class="mermaid">
+graph TB
+    subgraph "Frontend - React"
+        UI[React Components]
+        Router[React Router]
+        AuthCtx[Auth Context]
+        API[API Service - Axios]
+    end
+
+    subgraph "Backend - Spring Boot"
+        subgraph "Presentation Layer"
+            AuthC[Auth Controller]
+            LicC[License Controller]
+            RepC[Report Controller]
+        end
+
+        subgraph "Security Layer"
+            SecConfig[Security Config]
+            JwtFilter[JWT Filter]
+            JwtServ[JWT Service]
+        end
+
+        subgraph "Business Layer"
+            LicServ[License Service]
+            RepServ[Reporting Service]
+            EmailServ[Email Service]
+            UserServ[User Details Service]
+        end
+
+        subgraph "Data Layer"
+            LicRepo[License Repository]
+            UserRepo[User Repository]
+            Mapper[License Mapper]
+        end
+    end
+
+    subgraph "Database"
+        DB[(PostgreSQL)]
+    end
+
+    subgraph "External Services"
+        SMTP[SMTP Server]
+    end
+
+    UI --> Router
+    UI --> AuthCtx
+    UI --> API
+    API --> AuthC
+    API --> LicC
+    API --> RepC
+
+    AuthC --> JwtServ
+    AuthC --> UserServ
+    LicC --> LicServ
+    RepC --> LicServ
+    RepC --> RepServ
+
+    JwtFilter --> JwtServ
+    JwtFilter --> UserServ
+    SecConfig --> JwtFilter
+
+    LicServ --> LicRepo
+    LicServ --> Mapper
+    RepServ --> LicRepo
+    EmailServ --> LicRepo
+    EmailServ --> SMTP
+    UserServ --> UserRepo
+
+    LicRepo --> DB
+    UserRepo --> DB
+            </div>
+        </section>
+
+        <section id="sequence-create" class="diagram-section">
+            <h2>📝 Sequence Diagram - Create License</h2>
+            <div class="diagram-description">
+                <p><strong>Overview:</strong> Step-by-step flow showing how a new license is created, from user input through database persistence.</p>
+            </div>
+            <div class="mermaid">
+sequenceDiagram
+    actor User
+    participant Frontend
+    participant API
+    participant JwtFilter
+    participant LicenseController
+    participant LicenseService
+    participant LicenseMapper
+    participant LicenseRepository
+    participant Database
+
+    User->>Frontend: Fill license form
+    User->>Frontend: Click "Create License"
+    Frontend->>Frontend: Validate form
+    Frontend->>API: POST /api/licenses<br/>{licenseData}
+    API->>JwtFilter: Intercept request
+    JwtFilter->>JwtFilter: Validate JWT token
+    JwtFilter->>LicenseController: Forward request
+    LicenseController->>LicenseController: Check authorization
+    LicenseController->>LicenseController: Validate DTO
+    LicenseController->>LicenseService: createLicense(dto)
+    LicenseService->>LicenseMapper: toEntity(dto)
+    LicenseMapper-->>LicenseService: License entity
+    LicenseService->>LicenseRepository: save(entity)
+    LicenseRepository->>Database: INSERT INTO licenses
+    Database-->>LicenseRepository: Saved entity with ID
+    LicenseRepository-->>LicenseService: Saved entity
+    LicenseService->>LicenseMapper: toDTOPolymorphic(entity)
+    LicenseMapper-->>LicenseService: LicenseDTO
+    LicenseService-->>LicenseController: LicenseDTO
+    LicenseController-->>API: 200 OK + LicenseDTO
+    API-->>Frontend: Response
+    Frontend->>Frontend: Show success message
+    Frontend->>Frontend: Navigate to licenses list
+            </div>
+        </section>
+
+        <section id="sequence-auth" class="diagram-section">
+            <h2>🔐 Sequence Diagram - User Authentication</h2>
+            <div class="diagram-description">
+                <p><strong>Overview:</strong> Authentication flow showing JWT token generation and validation.</p>
+            </div>
+            <div class="mermaid">
+sequenceDiagram
+    actor User
+    participant Frontend
+    participant API
+    participant AuthController
+    participant AuthManager
+    participant UserDetailsService
+    participant UserRepository
+    participant JwtService
+    participant Database
+
+    User->>Frontend: Enter username/password
+    User->>Frontend: Click "Login"
+    Frontend->>API: POST /api/auth/login<br/>{username, password}
+    API->>AuthController: login(request)
+    AuthController->>AuthManager: authenticate(token)
+    AuthManager->>UserDetailsService: loadUserByUsername(username)
+    UserDetailsService->>UserRepository: findByUsername(username)
+    UserRepository->>Database: SELECT * FROM users
+    Database-->>UserRepository: User record
+    UserRepository-->>UserDetailsService: Optional User
+    UserDetailsService-->>AuthManager: UserDetails
+    AuthManager->>AuthManager: Verify password (BCrypt)
+    alt Password valid
+        AuthManager-->>AuthController: Authentication
+        AuthController->>JwtService: generateToken(userDetails)
+        JwtService-->>AuthController: JWT token
+        AuthController-->>API: LoginResponse<br/>{token, username, roles}
+        API-->>Frontend: Response
+        Frontend->>Frontend: Store token in localStorage
+        Frontend->>Frontend: Navigate to dashboard
+    else Password invalid
+        AuthManager-->>AuthController: BadCredentialsException
+        AuthController-->>API: 403 Forbidden
+        API-->>Frontend: Error response
+        Frontend->>Frontend: Show error message
+    end
+            </div>
+        </section>
+
+        <section id="database" class="diagram-section">
+            <h2>🗄️ Database Schema</h2>
+            <div class="diagram-description">
+                <p><strong>Overview:</strong> Entity-Relationship diagram showing the database structure with Single Table Inheritance for licenses.</p>
+            </div>
+            <div class="mermaid">
+erDiagram
+    LICENSES {
+        bigint id PK
+        varchar license_type "CTL or PRSL"
+        varchar company_name
+        date issue_date
+        varchar gps_coordinates
+        varchar email
+        decimal application_fee
+        decimal license_fee
+        int validity_period_years
+        decimal annual_frequency_fee
+        decimal annual_contribution
+    }
+
+    USERS {
+        bigint id PK
+        varchar username UK
+        varchar password "BCrypt hash"
+        boolean enabled
+    }
+
+    USER_ROLES {
+        bigint user_id FK
+        varchar role "ADMIN/ANALYST/VIEWER"
+    }
+
+    FLYWAY_SCHEMA_HISTORY {
+        int installed_rank PK
+        varchar version
+        varchar description
+        varchar type
+        varchar script
+        timestamp installed_on
+        int execution_time
+        boolean success
+    }
+
+    USERS ||--o{ USER_ROLES : has
+            </div>
+        </section>
+
+        <section id="architecture" class="diagram-section">
+            <h2>🏛️ Architecture Layers</h2>
+            <div class="diagram-description">
+                <p><strong>Overview:</strong> Layered architecture showing separation of concerns and dependencies between layers.</p>
+            </div>
+            <div class="mermaid">
+graph TD
+    subgraph "Presentation Layer"
+        A1[React Frontend]
+        A2[REST Controllers]
+        A3[DTOs]
+    end
+
+    subgraph "Security Layer"
+        B1[JWT Authentication]
+        B2[Role Authorization]
+        B3[CORS Configuration]
+    end
+
+    subgraph "Business Logic Layer"
+        C1[Services]
+        C2[Business Rules]
+        C3[Transactions]
+    end
+
+    subgraph "Data Access Layer"
+        D1[Repositories]
+        D2[JPA/Hibernate]
+        D3[Entity Mapping]
+    end
+
+    subgraph "Domain Layer"
+        E1[Entities]
+        E2[Value Objects]
+        E3[Domain Logic]
+    end
+
+    subgraph "Infrastructure"
+        F1[Database]
+        F2[Email Service]
+        F3[File System]
+    end
+
+    A1 --> A2
+    A2 --> B1
+    B1 --> B2
+    B2 --> C1
+    C1 --> D1
+    D1 --> E1
+    D1 --> F1
+    C1 --> F2
+    A2 --> A3
+    C1 --> C2
+    E1 --> E3
+            </div>
+        </section>
+
+        <section id="deployment" class="diagram-section">
+            <h2>🚀 Deployment Diagram</h2>
+            <div class="diagram-description">
+                <p><strong>Overview:</strong> Docker-based deployment showing containers and network configuration.</p>
+            </div>
+            <div class="mermaid">
+graph TB
+    subgraph "Client Machine"
+        Browser[Web Browser<br/>Port: 3000]
+    end
+
+    subgraph "Docker Host"
+        subgraph "Frontend Container"
+            Vite[Vite Dev Server<br/>Port: 3000]
+        end
+
+        subgraph "Backend Container"
+            Tomcat[Apache Tomcat<br/>Port: 8080]
+            Spring[Spring Boot App]
+        end
+
+        subgraph "Database Container"
+            Postgres[PostgreSQL<br/>Port: 5432]
+        end
+
+        Network[Docker Network:<br/>license-network]
+    end
+
+    Browser -->|HTTP| Vite
+    Vite -->|REST API| Tomcat
+    Tomcat --> Spring
+    Spring -->|JDBC| Postgres
+
+    Vite -.->|Docker Network| Network
+    Tomcat -.->|Docker Network| Network
+    Postgres -.->|Docker Network| Network
+            </div>
+        </section>
+
+        <footer>
+            <p>📚 License Management System - Technical Documentation</p>
+            <p>For detailed information, see <strong>SYSTEM_DOCUMENTATION.md</strong></p>
+            <p style="margin-top: 0.5rem; color: #475569;">Generated diagrams using Mermaid.js | © 2025</p>
+        </footer>
+    </div>
+</body>
+</html>
